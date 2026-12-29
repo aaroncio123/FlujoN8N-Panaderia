@@ -1,0 +1,215 @@
+{
+  "name": "cuarto-flujo",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "f1c8e2e0-261b-499c-9472-6d9493e268c8",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.3,
+      "position": [
+        0,
+        0
+      ],
+      "id": "79c817aa-42a3-44a5-9acf-ad88d671af86",
+      "name": "Webhook",
+      "webhookId": "f1c8e2e0-261b-499c-9472-6d9493e268c8"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "d7a518e8-1fbd-412b-93c2-721bcfcc83b0",
+              "name": "Nombre",
+              "value": "={{ $json.body.nombre }}",
+              "type": "string"
+            },
+            {
+              "id": "49f4bf95-ad8f-4f91-9435-9414b0a44f9c",
+              "name": "Apellido",
+              "value": "={{ $json.body.apellido }}",
+              "type": "string"
+            },
+            {
+              "id": "beb49afa-0462-4956-83a9-92e861b199b9",
+              "name": "membresia",
+              "value": "={{ $json.body.membresia }}",
+              "type": "number"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        224,
+        0
+      ],
+      "id": "9f3289e7-a166-4d13-a016-fff933b23ebc",
+      "name": "Edit Fields"
+    },
+    {
+      "parameters": {
+        "operation": "appendOrUpdate",
+        "documentId": {
+          "__rl": true,
+          "value": "1VcCDCaZjdtuhJMEtO3V5L4YQnrHBiU_iNqCNkBRxOm4",
+          "mode": "list",
+          "cachedResultName": "archivo_prueba",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1VcCDCaZjdtuhJMEtO3V5L4YQnrHBiU_iNqCNkBRxOm4/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Hoja 1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1VcCDCaZjdtuhJMEtO3V5L4YQnrHBiU_iNqCNkBRxOm4/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "nombre": "={{ $json.Nombre }}",
+            "apellido": "={{ $json.Apellido }}",
+            "membresia": "={{ $json.membresia }}",
+            "Webhook": "={{ $('Webhook').item.json.webhookUrl }}"
+          },
+          "matchingColumns": [
+            "nombre"
+          ],
+          "schema": [
+            {
+              "id": "nombre",
+              "displayName": "nombre",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "apellido",
+              "displayName": "apellido",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "membresia",
+              "displayName": "membresia",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Webhook",
+              "displayName": "Webhook",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        448,
+        0
+      ],
+      "id": "11655727-dba0-426f-9393-2873e7fca60e",
+      "name": "Append or update row in sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "zZEE8OMTcAtyZxJQ",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sendTo": "aaronhorna03@gmail.com",
+        "subject": "Hola crack",
+        "message": "=<!DOCTYPE html>\n<html lang=\"es\">\n<head>\n  <meta charset=\"UTF-8\">\n  <title>Confirmación de Registro - Panadería</title>\n</head>\n<body style=\"margin: 0; padding: 0; background-color: #f6f2ed; font-family: Arial, Helvetica, sans-serif; color: #3a2d24;\">\n  <table role=\"presentation\" width=\"100%\" cellspacing=\"0\" cellpadding=\"0\" style=\"background-color: #f6f2ed; padding: 24px 0;\">\n    <tr>\n      <td align=\"center\">\n        <table role=\"presentation\" width=\"100%\" cellspacing=\"0\" cellpadding=\"0\" style=\"max-width: 560px; background-color: #ffffff; border-radius: 10px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,0.06);\">\n          \n          <!-- Encabezado -->\n          <tr>\n            <td style=\"background-color: #8b5a2b; padding: 24px; text-align: center;\">\n              <h1 style=\"margin: 0; color: #ffffff; font-size: 22px; letter-spacing: 0.5px;\">\n                Panadería Delecias Horna\n              </h1>\n              <p style=\"margin: 6px 0 0; color: #f5e6d3; font-size: 13px;\">\n                Confirmación de registro / pedido\n              </p>\n            </td>\n          </tr>\n\n          <!-- Cuerpo -->\n          <tr>\n            <td style=\"padding: 28px 24px;\">\n              <p style=\"margin: 0 0 14px; font-size: 15px; line-height: 1.5;\">\n                Hola <strong>{{ $json.nombre }} {{ $json.apellido }}</strong>,\n              </p>\n              <p style=\"margin: 0 0 18px; font-size: 15px; line-height: 1.5;\">\n                Tu registro se ha completado correctamente en nuestro sistema. Aquí tienes el resumen de tus datos:\n              </p>\n\n              <!-- Tabla de resumen -->\n              <table role=\"presentation\" width=\"100%\" cellspacing=\"0\" cellpadding=\"10\" style=\"background-color: #faf6f0; border: 1px solid #eadbc8; border-radius: 6px; font-size: 14px;\">\n                <tr>\n                  <td style=\"border-bottom: 1px solid #eadbc8; color: #6e5849;\"><strong>Nombre completo</strong></td>\n                  <td style=\"border-bottom: 1px solid #eadbc8; text-align: right;\">{{ $json.nombre }} {{ $json.apellido }}</td>\n                </tr>\n                <tr>\n                  <td style=\"color: #6e5849;\"><strong>N.º de membresía / pedido</strong></td>\n                  <td style=\"text-align: right;\"><strong>{{ $json.membresia }}</strong></td>\n                </tr>\n              </table>\n\n              <p style=\"margin: 20px 0 0; font-size: 14px; line-height: 1.5; color: #5c4b3f;\">\n                Si tienes alguna consulta sobre tu pedido o deseas modificar tus datos, puedes responder directamente a este correo.\n              </p>\n            </td>\n          </tr>\n\n          <!-- Pie de página -->\n          <tr>\n            <td style=\"background-color: #faf6f0; padding: 16px 24px; text-align: center; font-size: 12px; color: #8c7665; border-top: 1px solid #eadbc8;\">\n              © 2026 Panadería [Nombre] · Gracias por tu preferencia\n            </td>\n          </tr>\n\n        </table>\n      </td>\n    </tr>\n  </table>\n</body>\n</html>\n",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.3,
+      "position": [
+        672,
+        0
+      ],
+      "id": "5b00da60-104f-4d15-9a04-4e06081836f9",
+      "name": "Send a message",
+      "webhookId": "c477c245-87ac-4b1a-ac95-2a29891350f2",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "5cF6yRrKJDbizndH",
+          "name": "Gmail account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields": {
+      "main": [
+        [
+          {
+            "node": "Append or update row in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Append or update row in sheet": {
+      "main": [
+        [
+          {
+            "node": "Send a message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "f395b0d2-bb55-4937-9edb-a0d8d6bf98f7",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "c7de744a3822c0203bda4c24a3f682e7ffddccaa141041ee086cc8d85ad238ad"
+  },
+  "nodeGroups": [],
+  "id": "vKepLnh7vlt3XtiD",
+  "tags": []
+}

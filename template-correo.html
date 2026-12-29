@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Confirmación de Registro - Panadería</title>
+</head>
+<body style="margin: 0; padding: 0; background-color: #f6f2ed; font-family: Arial, Helvetica, sans-serif; color: #3a2d24;">
+  <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="background-color: #f6f2ed; padding: 24px 0;">
+    <tr>
+      <td align="center">
+        <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="max-width: 560px; background-color: #ffffff; border-radius: 10px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,0.06);">
+          
+          <!-- Encabezado -->
+          <tr>
+            <td style="background-color: #8b5a2b; padding: 24px; text-align: center;">
+              <h1 style="margin: 0; color: #ffffff; font-size: 22px; letter-spacing: 0.5px;">
+                Panadería [Nombre]
+              </h1>
+              <p style="margin: 6px 0 0; color: #f5e6d3; font-size: 13px;">
+                Confirmación de registro / pedido
+              </p>
+            </td>
+          </tr>
+
+          <!-- Cuerpo -->
+          <tr>
+            <td style="padding: 28px 24px;">
+              <p style="margin: 0 0 14px; font-size: 15px; line-height: 1.5;">
+                Hola <strong>{{ $json.Nombre }} {{ $json.Apellido }}</strong>,
+              </p>
+              <p style="margin: 0 0 18px; font-size: 15px; line-height: 1.5;">
+                Tu registro se ha completado correctamente en nuestro sistema. Aquí tienes el resumen de tus datos:
+              </p>
+
+              <!-- Tabla de resumen -->
+              <table role="presentation" width="100%" cellspacing="0" cellpadding="10" style="background-color: #faf6f0; border: 1px solid #eadbc8; border-radius: 6px; font-size: 14px;">
+                <tr>
+                  <td style="border-bottom: 1px solid #eadbc8; color: #6e5849;"><strong>Nombre completo</strong></td>
+                  <td style="border-bottom: 1px solid #eadbc8; text-align: right;">{{ $json.Nombre }} {{ $json.Apellido }}</td>
+                </tr>
+                <tr>
+                  <td style="color: #6e5849;"><strong>N.º de membresía / pedido</strong></td>
+                  <td style="text-align: right;"><strong>{{ $json.membresia }}</strong></td>
+                </tr>
+              </table>
+
+              <p style="margin: 20px 0 0; font-size: 14px; line-height: 1.5; color: #5c4b3f;">
+                Si tienes alguna consulta sobre tu pedido o deseas modificar tus datos, puedes responder directamente a este correo.
+              </p>
+            </td>
+          </tr>
+
+          <!-- Pie de página -->
+          <tr>
+            <td style="background-color: #faf6f0; padding: 16px 24px; text-align: center; font-size: 12px; color: #8c7665; border-top: 1px solid #eadbc8;">
+              © 2026 Panadería [Nombre] · Gracias por tu preferencia
+            </td>
+          </tr>
+
+        </table>
+      </td>
+    </tr>
+  </table>
+</body>
+</html>
